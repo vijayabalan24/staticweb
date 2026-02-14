@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 25px 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    max-width: 90%;
+    width: 350px;
+    z-index: 10;
+}
+
+.gif-container img {
+    width: 180px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: #ff3366;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    /* Center initially */
+    gap: 20px;
+    position: relative;
+    min-height: 60px;
+    /* Ensure space for buttons */
+}
+
+/* Ensure 'No' button can move absolutely within body or a larger container if needed, 
+   but for 'running away' it's often better to be absolute within the viewport. */
+
+.btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-yes {
+    background-color: #ff4d6d;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    background-color: #ff2a52;
+}
+
+.btn-no {
+    background-color: #f1f1f1;
+    color: #333;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    /* Initially static/relative to sit next to Yes */
+}
+
+
+/* Initial static position override for layout */
+/* Actually, let's keep it static initially and switch to absolute on hover? 
+   Or just absolute. Let's make the container relative and put text and buttons in.
+   But if 'No' needs to run AWAY from cursor anywhere on screen, it should be absolute to body. 
+   Let's stick to absolute on body for maximum range, or fixed. */
+
+.proposal-message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    text-align: center;
+    border: 3px solid #ff4d6d;
+    animation: popup 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.proposal-message h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #ff4d6d;
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.proposal-message p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+@keyframes popup {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Hearts background animation */
+.heart {
+    position: absolute;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    transform: rotate(45deg);
+    animation: heartFall 4s linear infinite;
+    opacity: 0;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff4d6d;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes heartFall {
+    0% {
+        top: -10%;
+        opacity: 1;
+        transform: rotate(45deg) translateX(0);
+    }
+
+    100% {
+        top: 110%;
+        opacity: 0;
+        transform: rotate(45deg) translateX(100px);
+    }
+}

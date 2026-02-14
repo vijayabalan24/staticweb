@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="gif-container" id="gifContainer">
+            <img src="https://media.tenor.com/On7kNbOUoTcAAAAi/milk-and-mocha-bear-couple.gif" alt="Cute Bear">
+        </div>
+        <h1 id="question">Will You Be My Valentine?</h1>
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn">Yes</button>
+            <button class="btn btn-no" id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <!-- Proposal Message Modal -->
+    <div id="proposalMsg" class="proposal-message hidden">
+        <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Kissing Bear"
+            style="width: 200px; border-radius:10px;">
+        <h2>I Knew You Would Say Yes! ❤️</h2>
+        <p>You make my world complete. I Love You!</p>
+        <p style="font-size: 0.9rem; margin-top: 10px; color: #777;">(Happy Valentine's Day!)</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
